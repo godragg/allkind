@@ -674,7 +674,7 @@ body{overflow-x:clip}
 <span class="brand-name">allkind</span>
 </a>
 <nav aria-label="Main navigation" class="nav" id="site-nav">
-<a href="#support">Support</a><a href="#explore">Explore</a><a href="#connect">Events</a><a href="#contribute">Contribute</a>
+<a href="#support">Support</a><a href="#explore">Explore</a><a href="#connect">Events</a><a href="#contribute">Contribute</a><a href="careers.html">Careers</a>
 </nav>
 <div class="header-actions"><a class="header-book" data-focus-booking="" href="#home">Book</a><button aria-controls="site-nav" aria-expanded="false" aria-label="Open menu" class="menu"><svg aria-hidden="true" fill="none" height="17" viewbox="0 0 18 18" width="17"><path d="M3 5h12M3 9h12M3 13h12" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path></svg></button></div>
 </header>
@@ -874,7 +874,7 @@ f.addEventListener('submit',e=>{e.preventDefault();const pc=postal.value.toUpper
 postal.addEventListener('input',()=>postal.setCustomValidity(''));
 $('estimate-form').addEventListener('submit',e=>e.preventDefault());$('estimate-done').onclick=()=>d.close();
 document.querySelectorAll('.new-close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-if(location.protocol==='file:')$('career-link').href='https://allkind.one/careers.html';
+
 function go(name){if(name&&names.includes(name))support.value=name;if(location.hash!=='#home')location.hash='home';requestAnimationFrame(()=>{f.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});postal.focus({preventScroll:true})})}
 document.addEventListener('click',e=>{const trigger=e.target.closest('[data-start-support],[data-focus-booking],[data-panel="booking"]');if(!trigger)return;e.preventDefault();e.stopImmediatePropagation();const modal=$('support-dialog');if(modal.open)modal.close();go(trigger.dataset.startSupport||trigger.dataset.choice)},true);
 const slug=new URLSearchParams(location.search).get('book');if(slug){const name=names.find(n=>n.toLowerCase().replaceAll(' ','-')===slug);go(name)}})();</script><script>(()=>{const title=document.getElementById('hero-heading'),line=title.querySelector('.hero-first');function fit(){const w=title.parentElement.clientWidth;if(!w)return;title.style.fontSize='';let size=parseFloat(getComputedStyle(title).fontSize);const actual=line.getBoundingClientRect().width;const range=document.createRange();range.selectNodeContents(line);const textWidth=range.getBoundingClientRect().width;if(textWidth>w)title.style.fontSize=Math.floor(size*w/textWidth*0.99)+'px';document.getElementById('get-help').style.setProperty('--closing-title-size',getComputedStyle(title).fontSize)}new ResizeObserver(fit).observe(title.parentElement);document.fonts.ready.then(fit);fit()})();</script><script>(()=>{document.querySelectorAll('.event-details-toggle').forEach(b=>b.addEventListener('click',()=>{const open=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!open));document.getElementById(b.getAttribute('aria-controls')).hidden=open}));})();</script><script>
