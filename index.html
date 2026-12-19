@@ -666,7 +666,29 @@ body{overflow-x:clip}
 </style><style>
 /* Website 2.8 — unify the adjacent support information sections. */
 #allkind-way{background:var(--section-surface)}
-</style></head>
+</style>
+<style>
+/* iOS/WebKit: avoid mirrored photo overlays in the touch outing carousel.
+   Keep the same grid/frame and use the existing .open state to show exactly one face. */
+.out-face{-webkit-backface-visibility:hidden}
+@media (max-width:760px), (hover:none) and (pointer:coarse){
+  .out-card{perspective:none}
+  .out-card .out-faces,.out-card.open .out-faces{
+    transform:none;transform-style:flat;transition:none
+  }
+  .out-card .out-face{
+    transform:none;-webkit-backface-visibility:visible;backface-visibility:visible;
+    visibility:hidden;opacity:0;pointer-events:none;transition:none
+  }
+  .out-card:not(.open) .out-front,.out-card.open .out-back{
+    visibility:visible;opacity:1;pointer-events:auto;transition:opacity .18s ease
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  .out-card .out-face{transition:none!important}
+}
+</style>
+</head>
 <body>
 <main class="site">
 <div class="sticky-shell"><header class="topbar">
